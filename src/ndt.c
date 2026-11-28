@@ -213,11 +213,12 @@ int removeChar()
 
 int insertNewline()
 {
+  actualrow++;
 
-  if (actualrow >= capacity) { capacity *= 2; }
+  if (actualrow >= capacity) { capacity *= 2; CLEAR; }
 
   row **temp = realloc(rows, capacity * sizeof(row *));
-  if (!temp) { fprintf(stderr, "realloc went wrong"); }
+  if (!temp) { fprintf(stderr, "realloc went wrong"); return -1; }
 
   rows = temp;
 }
