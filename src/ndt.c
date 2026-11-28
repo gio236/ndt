@@ -139,7 +139,7 @@ int editorOpenFile()
     rows = malloc(capacity * sizeof(row *));
 
     rows[0] = malloc(sizeof(row));
-    rows[0]->buffer = strdup("thank you to use ntd");
+    rows[0]->buffer = strdup("ndt new file\n");
     rows[0]->len = strlen(rows[0]->buffer);
 
     actualrow++;
@@ -272,6 +272,7 @@ void handleInput(char c)
       {
         if (seq[0] == '[')
         {
+
           switch (seq[1])
           {
             case 'A': movUp(); break;
@@ -281,6 +282,8 @@ void handleInput(char c)
           }
         }
       }
+
+      //printf("cur.x ==> %d, cur.y ==> %d", cur.x, cur.y); debug print
     }
     else if (c == 8 || c == 127) // BS backspace
     {
