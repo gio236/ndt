@@ -211,6 +211,17 @@ int removeChar()
   return -1;
 }
 
+int insertNewline()
+{
+
+  if (actualrow >= capacity) { capacity *= 2; }
+
+  row **temp = realloc(rows, capacity * sizeof(row *));
+  if (!temp) { fprintf(stderr, "realloc went wrong"); }
+
+  rows = temp;
+}
+
 int insertChar(char c)
 {
   if(cur.y < actualrow && cur.x < rows[cur.y]->len && cur.y >= 0 && cur.x >= 0) /* da aggiungiere shifted row e shifted col **TODO */
@@ -271,6 +282,9 @@ void handleInput(char c)
         printFile();
         GOTOYX(cur.y, cur.x);
       }
+    }else if(c == 13) // carriage return CR
+    {
+      insertNewline();
     }
 
   }
