@@ -228,6 +228,7 @@ int insertNewline()
   rows[actualrow - 1]->buffer = strdup("\n");
   rows[actualrow - 1]->len = strlen(rows[actualrow - 1]->buffer);
 
+  return 0;
 }
 
 int insertChar(char c)
