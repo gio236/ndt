@@ -214,11 +214,14 @@ int removeChar()
 int insertNewline()
 {
   actualrow++;
-
   if (actualrow >= capacity) { capacity *= 2; CLEAR; }
 
   row **temp = realloc(rows, capacity * sizeof(row *));
   if (!temp) { fprintf(stderr, "realloc went wrong"); return -1; }
+
+  rows[actualrow - 1] = malloc(sizeof(row));
+  rows[actualrow - 1]->buffer = strdup("");
+  rows[actualrow - 1]->len = strlen(rows[actualrow - 1]->buffer);
 
   rows = temp;
 }
